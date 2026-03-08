@@ -67,5 +67,5 @@ npm start
 Open `http://localhost:4200` to access the application.
 
 ## 📄 Documentation
-- [End-to-End Walkthrough](.brain/token_journey_walkthrough.md)
-- [Detailed Technical Documentation](.brain/technical_documentation.md)
+- [End-to-End Walkthrough](docs/token_journey_walkthrough.md)
+- [Detailed Technical Documentation](docs/technical_documentation.md)
