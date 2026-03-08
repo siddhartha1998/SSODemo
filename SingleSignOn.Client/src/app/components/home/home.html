@@ -1,0 +1,39 @@
+<div class="home-container">
+    <h1>Dashboard</h1>
+    <p>Welcome to your secure area.</p>
+
+    <div *ngIf="authService.user$ | async as user" class="user-info">
+        <p>Logged in as: <strong>{{ user.fullName || user.email }}</strong></p>
+
+        <div class="resource-section" *ngIf="secureData">
+            <h3>Secure Data from Resource Server</h3>
+            <p><small>Source: {{ secureData.source }}</small></p>
+
+            <table class="data-table" border="1" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of secureData.data">
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.email }}</td>
+                        <td><strong>{{ item.status }}</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button (click)="logout()" class="btn-logout" style="margin-top: 20px;">Logout</button>
+    </div>
+
+    <div *ngIf="!(authService.user$ | async)" class="user-info">
+        <p>You are not logged in.</p>
+        <button (click)="goToLogin()" class="btn-logout">Go to Login</button>
+    </div>
+</div>

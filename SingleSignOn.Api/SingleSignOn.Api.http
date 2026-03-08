@@ -1,0 +1,6 @@
+@SingleSignOn.Api_HostAddress = http://localhost:5084
+
+GET {{SingleSignOn.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

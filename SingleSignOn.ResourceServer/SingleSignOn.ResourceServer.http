@@ -1,0 +1,6 @@
+@SingleSignOn.ResourceServer_HostAddress = http://localhost:5292
+
+GET {{SingleSignOn.ResourceServer_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
